@@ -1,6 +1,6 @@
 //! [`Deal`] (`deals`) and its [`Stage`].
 
-use chrono::{DateTime, Utc};
+use navree::datetime::Timestamp;
 use navree::orm::prelude::*;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
@@ -21,9 +21,9 @@ pub struct Deal {
     /// The user who owns the deal.
     pub owner_id: Uuid,
     /// When it was created.
-    pub created_at: DateTime<Utc>,
+    pub created_at: Timestamp,
     /// When it last changed.
-    pub updated_at: DateTime<Utc>,
+    pub updated_at: Timestamp,
 }
 
 /// A deal's stage, stored and sent as the same lower-case string.

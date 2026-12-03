@@ -1,7 +1,7 @@
 //! [`DealService`]: the deal queries behind `/api/deals`.
 
-use chrono::Utc;
 use navree::auth::User;
+use navree::datetime::Timestamp;
 use navree::orm::prelude::*;
 use navree::prelude::*;
 use uuid::Uuid;
@@ -34,7 +34,7 @@ impl DealService {
     /// Creates a deal owned by `owner`, through the unit of work (committed
     /// by the request pipeline once the response is a success).
     pub async fn create(&self, uow: &Uow, owner: &User, input: CreateDeal) -> Result<DealResource> {
-        let now = Utc::now();
+        let now = Timestamp::now();
         let deal = Deal::create(
             uow,
             Deal {

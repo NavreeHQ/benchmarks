@@ -7,12 +7,12 @@ error format and pagination.
 
 | | |
 |---|---|
-| Framework | Navree 1.0.0 from crates.io (`navree`; features `auth`, `log`, `orm`, `postgres`) |
-| Runtime | Rust 1.99.1 (`rust:1-bookworm` build stage, `debian:bookworm-slim` runtime); release profile `opt-level = 3`, `lto = "thin"`, `codegen-units = 1` |
-| HTTP | navree-http (its own router, middleware and server) on hyper 1.12.0; the measured run predates navree-http's own compression layer and had tower-http 0.7.1 in the stack |
-| Workers | One process. `AppBuilder::run` builds Tokio's (1.54.1) default multi-thread runtime: one worker per CPU, 8 under the benchmark's cpuset. The `serve` command runs `navree_http::serve` on `0.0.0.0:8080` |
-| Database | navree-db `DatabaseModule` on sqlx 0.9.0 (PostgreSQL), one pool of 64 connections (`database.max_connections = 64`, `migrate_on_boot = false`) |
-| JWT | navree-auth `AuthModule`: its `JwtStrategy` (HS256 on `navree_crypto::jose`, with HMAC from RustCrypto `hmac`/`sha2` in navree-crypto; the measured run predates that and used jsonwebtoken 11.1.0 with the same HMAC crates; HS256, signature, `exp`, `iss = navree`, token type `access`), then the `CurrentUser` extractor loads the `users` row (navree-auth's `user` entity) |
+| Framework | Navree 1.8.0 from crates.io (`navree`; features `auth`, `log`, `orm`, `postgres`) |
+| Runtime | Rust 1.100.1 (`rust:1-bookworm` build stage, `debian:bookworm-slim` runtime); `mimalloc` 0.1.52 global allocator (matching `NavreeHQ/skeleton`); release profile `opt-level = 3`, `lto = "thin"`, `codegen-units = 1`, `strip = "symbols"` |
+| HTTP | navree-http (its own router, middleware, compression and server) on hyper 1.12.0 and tower 0.5.3 |
+| Workers | One process. `AppBuilder::run` builds Tokio's (1.54.1) default multi-thread runtime: one worker per CPU under the benchmark's cpuset. The `serve` command runs `navree_http::serve` on `0.0.0.0:8080` |
+| Database | navree-db `DatabaseModule` on sqlx 0.9.1 (PostgreSQL), one pool of 64 connections (`database.max_connections = 64`, `migrate_on_boot = false`, `transaction_settings = false`) |
+| JWT | navree-auth `AuthModule`: its `JwtStrategy` (HS256 on `navree_crypto::jose`, with HMAC from RustCrypto `hmac`/`sha2` in navree-crypto; signature, `exp`, `iss = navree`, token type `access`), then the `CurrentUser` extractor loads the `users` row (navree-auth's `user` entity) |
 | Validation | navree-validation `Valid<Query<T>>` and `Valid<Json<T>>` with `#[derive(Validate)]` rules; failures are 400s in Navree's error format |
 
 Configuration: `config/app.toml` (Navree's conventional file) plus the
@@ -50,25 +50,24 @@ Global layers, outermost first (navree-http `build_router`):
 1. Request context: accepts or generates `X-Request-Id`, resolves the
    client IP, stores the app context and a request scope in the
    extensions, opens the request's tracing span, writes the request log
-   line (filtered at `warn`) and calls the `http_requests_total` /
-   `http_request_duration_seconds` metrics macros (no recorder is installed
-   without `ObserveModule`, so they record nothing).
+   line (filtered at `warn`) and skips metrics work when no recorder is
+   installed (`ObserveModule` is absent).
 2. Panic catcher (a panic becomes a 500).
 3. Request timeout (30 s).
 4. Security headers (`X-Content-Type-Options`, `X-Frame-Options`,
    `Referrer-Policy`, `Strict-Transport-Security`, `Content-Security-Policy`).
-5. Compression (gzip; only when the client sends `Accept-Encoding`,
+5. Compression (gzip and Brotli; only when the client sends `Accept-Encoding`,
    which wrk does not).
 6. Error rendering (every error in Navree's NestJS-style JSON format).
-7. Maintenance mode (`storage/framework/down`, checked at most once a second).
-8. Per-IP rate limit (see below).
+7. Maintenance mode (`storage/framework/down`, atomic state checked at most once a second).
+8. Per-IP rate limit (sharded GCRA limiter; see below).
 9. Body limit (2 MiB).
 10. `AuthContext` slot: navree-auth's authenticator (the `JwtStrategy`) runs on
     every request and stores the principal.
-11. `Uow` slot: navree-db's unit of work. A lazy unit of work per request; the
-    rest of the request runs in a task on the app's tracker (so it completes
-    even if the client disconnects); it commits when the status is below 400
-    and rolls back otherwise.
+11. `Uow` slot: navree-db's unit of work. A lazy unit of work per request,
+    polled inline via `RunToCompletion` (spawning onto the app's tracker only if
+    the client disconnects mid-request so an open transaction still finishes);
+    it commits when the status is below 400 and rolls back otherwise.
 
 Then the router and the per-route pipeline (route metadata, body limit,
 the access check: `#[public]` or `#[authenticated]`), then the handler.
@@ -90,8 +89,8 @@ CORS is off (Navree's default when `http.cors.allowed_origins` is empty).
   (`{"data", "meta": {"current_page", "per_page", "total", "last_page"}}`).
 - `POST /api/deals`: token, `CurrentUser`, `Valid<Json<CreateDeal>>`
   (`title` 1..=200 characters, `amount_cents` integer 0..=10^12, `stage` one
-  of the six), then `Repo::<Deal>::insert` in the unit of work (`INSERT ...
-  RETURNING`), committed by the pipeline; 201 with a `Location` header.
+  of the six, deserialized in one pass), then `Deal::create` in the unit of work
+  (`INSERT ... RETURNING`), committed by the pipeline; 201 with a `Location` header.
 
 ## Judgement calls
 
@@ -107,27 +106,25 @@ CORS is off (Navree's default when `http.cors.allowed_origins` is empty).
   (`DealsQuery` with `range` rules) and feeds `PageQuery::new`,
   `paginate` and `Page`, Navree's pagination shape.
 - **Transactions.** The deals routes use the request's unit of work, as the
-  reference CRM (github.com/NavreeHQ/crm) does: on PostgreSQL every unit-of-work
-  transaction is `BEGIN`, `SELECT set_config('navree.actor', ..),
-  set_config('navree.request_id', ..)`, the queries, `COMMIT`. `/db` and
-  `/queries` read from the pool, since a single read needs no transaction.
+  reference CRM (github.com/NavreeHQ/crm) does. Because no trigger or row-level
+  policy in this schema reads `navree.actor` or `navree.request_id`,
+  `database.transaction_settings = false` skips the `SELECT set_config(..)`
+  statement at the start of each transaction. `/db` and `/queries` read from
+  the pool, since a single read needs no transaction.
 - **Owners** come from a second query (`WHERE id IN (..)`, only `id` and
   `name`), the CRM's embed pattern, rather than a join.
 - **Validation status** is 400: Navree answers every validation failure with
   400 (it has no 422s). Serde errors (missing field, fractional amount,
   unknown stage) are reported one at a time, before the validation rules.
-- New deals get UUID v7 ids (Navree's convention) and `Utc::now()` timestamps.
+- New deals get UUID v7 ids (Navree's convention) and `Timestamp::now()`
+  (`navree::datetime::Timestamp`) timestamps.
 - `auth.registration = false`; navree-auth's other routes (login, refresh,
   account) are mounted but unused.
 - No `APP_KEY` is set: `CryptoModule` logs one warning at boot ("encryption
   is disabled"). Nothing in this API encrypts, and the JWT secret is
   configured explicitly.
-- The pool is sqlx's default apart from its size, as navree-db configures it:
-  `test_before_acquire` is on, so every checkout pings the connection (one
-  extra round trip per checkout). navree-db has no setting for it.
-- No Navree crate was changed for PostgreSQL: the paths this API uses (pool,
-  unit of work with `set_config`, `paginate`, `Repo::insert`, navree-auth's
-  user lookup) worked as they are.
+- The pool checks a connection before checkout only when it has been idle for
+  30 seconds (`navree-db`'s default).
 
 ## Build
 

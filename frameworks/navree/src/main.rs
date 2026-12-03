@@ -12,6 +12,9 @@ mod world;
 
 use navree::prelude::*;
 
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 fn main() -> Result<(), BoxError> {
     app::app(sources()).run()
 }

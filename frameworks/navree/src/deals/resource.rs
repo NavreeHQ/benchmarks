@@ -2,8 +2,8 @@
 
 use std::collections::{BTreeSet, HashMap};
 
-use chrono::{DateTime, Utc};
 use navree::auth::User;
+use navree::datetime::Timestamp;
 use navree::db::{DbError, Executor, Statement, Value};
 use serde::Serialize;
 use uuid::Uuid;
@@ -24,7 +24,7 @@ pub struct DealResource {
     /// The owner.
     pub owner: OwnerRef,
     /// When it was created.
-    pub created_at: DateTime<Utc>,
+    pub created_at: Timestamp,
 }
 
 impl DealResource {
