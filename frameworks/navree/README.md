@@ -7,7 +7,7 @@ error format and pagination.
 
 | | |
 |---|---|
-| Framework | Navree 1.8.0 from crates.io (`navree`; features `auth`, `log`, `orm`, `postgres`) |
+| Framework | Navree 1.8.1 from crates.io (`navree`; features `auth`, `log`, `orm`, `postgres`) |
 | Runtime | Rust 1.100.1 (`rust:1-bookworm` build stage, `debian:bookworm-slim` runtime); `mimalloc` 0.1.52 global allocator (matching `NavreeHQ/skeleton`); release profile `opt-level = 3`, `lto = "thin"`, `codegen-units = 1`, `strip = "symbols"` |
 | HTTP | navree-http (its own router, middleware, compression and server) on hyper 1.12.0 and tower 0.5.3 |
 | Workers | One process. `AppBuilder::run` builds Tokio's (1.54.1) default multi-thread runtime: one worker per CPU under the benchmark's cpuset. The `serve` command runs `navree_http::serve` on `0.0.0.0:8080` |
@@ -48,10 +48,10 @@ audit trail or OpenAPI either).
 Global layers, outermost first (navree-http `build_router`):
 
 1. Request context: accepts or generates `X-Request-Id`, resolves the
-   client IP, stores the app context and a request scope in the
-   extensions, opens the request's tracing span, writes the request log
-   line (filtered at `warn`) and skips metrics work when no recorder is
-   installed (`ObserveModule` is absent).
+   client IP, stores the request frame (`AppContext`, client IP, telemetry
+   context and lazy `RequestScope`) in the extensions, opens the request's
+   tracing span, writes the request log line (filtered at `warn`) and skips
+   metrics work when no recorder is installed (`ObserveModule` is absent).
 2. Panic catcher (a panic becomes a 500).
 3. Request timeout (30 s).
 4. Security headers (`X-Content-Type-Options`, `X-Frame-Options`,
@@ -60,7 +60,7 @@ Global layers, outermost first (navree-http `build_router`):
    which wrk does not).
 6. Error rendering (every error in Navree's NestJS-style JSON format).
 7. Maintenance mode (`storage/framework/down`, atomic state checked at most once a second).
-8. Per-IP rate limit (sharded GCRA limiter; see below).
+8. Per-IP rate limit (sharded lock-free atomic GCRA limiter; see below).
 9. Body limit (2 MiB).
 10. `AuthContext` slot: navree-auth's authenticator (the `JwtStrategy`) runs on
     every request and stores the principal.

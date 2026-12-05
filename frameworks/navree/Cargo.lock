@@ -1585,9 +1585,9 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 
 [[package]]
 name = "navree"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cdb3cdd7f1e7dde03bad4778d65495d687681ebb1e081ceb382ba470917bcd25"
+checksum = "0e1b1c727c66137cc3d6883b6716a80fe19f2726e95ae77c50dbd49e02841dd4"
 dependencies = [
  "navree-access",
  "navree-api",
@@ -1621,9 +1621,9 @@ dependencies = [
 
 [[package]]
 name = "navree-access"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8faa03f53e0a1469bae3f17ddfd4721bd4dbf0474974f670e5d04f2e238fed19"
+checksum = "a2d42f1640ca3c78107605bf741104b69b138d9ed3542e249634957b7bb3b35f"
 dependencies = [
  "http",
  "navree-bounded",
@@ -1642,9 +1642,9 @@ dependencies = [
 
 [[package]]
 name = "navree-api"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e99ff601b34db72e4f78a30dcb36a857e6deb32244467e018bc0e26281ccd48b"
+checksum = "20b4d16c3abfa9643dfaf83d9cb7c2f5b2a4fe5867c68f80513eabba80c37b38"
 dependencies = [
  "http",
  "indexmap",
@@ -1663,9 +1663,9 @@ dependencies = [
 
 [[package]]
 name = "navree-auth"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c7d4ac376e59e02be614836f4f5bea8852cc59d881c731addd2343662572019a"
+checksum = "8639d2aa144a5bcfd253ccca07c5b51afbd27ed3e75e6ad4873ffd923fa3a1f9"
 dependencies = [
  "base64 0.23.1",
  "form_urlencoded",
@@ -1710,9 +1710,9 @@ dependencies = [
 
 [[package]]
 name = "navree-bounded"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c3b7f3d6c64d04af7b620cc733e8f7f55555918b577481e9736a8640ae2a9aa0"
+checksum = "e8ed136ad736fd5d54de5e0f3a58fd6be77a43d7dd9ae62a0fba0d8a09bb1d6f"
 dependencies = [
  "hashbrown 0.17.1",
  "tokio",
@@ -1720,9 +1720,9 @@ dependencies = [
 
 [[package]]
 name = "navree-cache"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "53ccbc467b3bfdf98aeee720abb411a712ceb41efff81b7512b4a83334bb34ad"
+checksum = "79172bd4d6c11f6a2d16b4e969862e3502da9d1b057162b76409f7000a811bc1"
 dependencies = [
  "bytes",
  "navree-bounded",
@@ -1741,9 +1741,9 @@ dependencies = [
 
 [[package]]
 name = "navree-config"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ceee31e7fe90b59dada69ad6c2863559ea8bb987c7b343f54575646c561b918"
+checksum = "cdc49d9e498b9a86693ec66fd490ebb6a1ddd805cb52035afaf8170074ecd0bc"
 dependencies = [
  "navree-contracts",
  "navree-kernel",
@@ -1758,9 +1758,9 @@ dependencies = [
 
 [[package]]
 name = "navree-contracts"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bcecebfa732e66091f024635d9f4b91636125d4ed1cc1fdd84d3bc62cd50a02f"
+checksum = "b29f13cb8e23fbfa9f5b0e12570daa922a23d419201d019addc6cb65c9294699"
 dependencies = [
  "navree-datetime",
  "navree-kernel",
@@ -1772,9 +1772,9 @@ dependencies = [
 
 [[package]]
 name = "navree-crypto"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "62cc4afcb90a728f3a2e18f2274d7e3a60f426fbcb636546e9af2de96b0476ff"
+checksum = "bff6c1769791b1e44ab799cdf3c6da500827a219dd50ec918ec3cc18cb5ee447"
 dependencies = [
  "aes-gcm",
  "argon2",
@@ -1800,9 +1800,9 @@ dependencies = [
 
 [[package]]
 name = "navree-datetime"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e5012b2ff1aea01719453ed2eaf198fdee97e8a3050276bf39c077e2afd39602"
+checksum = "8f185f3fe0752a1fc22d088c2f1a59741018d5177fcb69523cf17f032dac72b4"
 dependencies = [
  "serde",
  "sqlx",
@@ -1810,9 +1810,9 @@ dependencies = [
 
 [[package]]
 name = "navree-db"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "336b7fe14cc7752111282b301fe1bd1077295b251afd4239f6dd53266e76c5de"
+checksum = "8de8c5ca444ef201c069c9aed8ad19847b63d45bba4755748964c337c47aef1e"
 dependencies = [
  "base64 0.23.1",
  "futures-util",
@@ -1839,9 +1839,9 @@ dependencies = [
 
 [[package]]
 name = "navree-events"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6a093b8eacae87922de157941ebe32a63b8258b6c8ee8d4e2109f382ca8dfb34"
+checksum = "9cf9b0ed8e6c789bc1705944cea06970c781e21dd0a1041bbd8b3c2ed60dea74"
 dependencies = [
  "navree-contracts",
  "navree-kernel",
@@ -1855,15 +1855,15 @@ dependencies = [
 
 [[package]]
 name = "navree-glob"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f28a31e749758d5c19385dcbdb2638c57c7cdb864ed855c3f3944aa8e3bddb9a"
+checksum = "91650c71235303c03a4e34ff71a1a13357466aed87864ba0b6219ecdee574981"
 
 [[package]]
 name = "navree-http"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a7523cdde196347983dc1631b307f141a997c535be7dc35efaa32c4c08278322"
+checksum = "f53c6d4509c79ce0285e3e84ad0928081a84b7d5cea78cbe89e618b778bf5e78"
 dependencies = [
  "bytes",
  "dashmap",
@@ -1902,9 +1902,9 @@ dependencies = [
 
 [[package]]
 name = "navree-http-client"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "71d3d4c339a5b60f8323622246faa5174d5d73bf06ce9033712d7f6760412b2e"
+checksum = "950ffaa4ed746f08ab98798de6b97f4235398083301826394acb0cce7046fdc7"
 dependencies = [
  "bytes",
  "futures-util",
@@ -1930,9 +1930,9 @@ dependencies = [
 
 [[package]]
 name = "navree-i18n-macros"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ba412dffa8081baa4da3b876718e2b343cf112f93b7f353820d3c05a2aecc29b"
+checksum = "d218842c8ba76fa3a1c933c825cfe0c22e69c9bed903983d249ff0392425fbe9"
 dependencies = [
  "fluent-syntax",
  "proc-macro2",
@@ -1942,9 +1942,9 @@ dependencies = [
 
 [[package]]
 name = "navree-kernel"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0177939ab16b9c4f055f34c5d1d546b229126f97fd19ab16c3694fa17fed3946"
+checksum = "aee6cedcf330c4443115cd7137aab79494b803b6bd17593b4c7a63b384f60282"
 dependencies = [
  "thiserror",
  "tokio",
@@ -1954,9 +1954,9 @@ dependencies = [
 
 [[package]]
 name = "navree-log"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "77ca7cc2c224ff472ac873ba49bb9ab1d726be3c8478a45804ac381222277015"
+checksum = "8a9f4b635bd0111067e87ed51228def11671c4f8e4b0087fe16787ce8fea4385"
 dependencies = [
  "navree-config",
  "navree-contracts",
@@ -1974,9 +1974,9 @@ dependencies = [
 
 [[package]]
 name = "navree-macros"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "96514e2e127b2080bd5f2378bfbf844a8c7e98da3f0e73f5853633e8ec3414bd"
+checksum = "2fa4db2ca6a26a6f1068f7bb101b47f1488a9264d55510cdfdc6977b86094272"
 dependencies = [
  "heck",
  "proc-macro-crate",
@@ -1987,9 +1987,9 @@ dependencies = [
 
 [[package]]
 name = "navree-mail"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "702e8f71ad786c61f45b6727a26cb2bd4830c8e606af5cdd2ca2544c25728270"
+checksum = "1c7af2b0539c5ae46cca5f65ffbb81299f0f6cfa88cafc05883972b7acc04d39"
 dependencies = [
  "base64 0.23.1",
  "bytes",
@@ -2025,18 +2025,18 @@ dependencies = [
 
 [[package]]
 name = "navree-markdown"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a5aa3ccca1c0f64f762dff8ef82f97f80d933da3c2e83910aeb2cf5ecd2f6c9d"
+checksum = "e76d9757158b0cc95e595669bf0554f3148b330b9a900f5286ae5a0a08188056"
 dependencies = [
  "pulldown-cmark",
 ]
 
 [[package]]
 name = "navree-openapi"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ef41d517ddfd2a10467c65d49d4e6d0dd56d82817488b834463f5273b768f7a7"
+checksum = "29eb9bfdecb3830fd463753fbd7f4a5251f232c55405439372ff43dc788d4fd6"
 dependencies = [
  "indexmap",
  "navree-datetime",
@@ -2048,9 +2048,9 @@ dependencies = [
 
 [[package]]
 name = "navree-orm"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e865cd80ed86a89135a7f17cfbfed6f9422bd1f3a7a4c4d1008ace95b1c8a046"
+checksum = "828b70a4aff4fee6b7bd259453a63b725e3f6685808e7ff83e5404925afe9a29"
 dependencies = [
  "argon2",
  "base64 0.23.1",
@@ -2084,9 +2084,9 @@ dependencies = [
 
 [[package]]
 name = "navree-orm-macros"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b3c8c2f171452d3a53d365faac5a940d04ad2e1d7b415319fb7140d156193226"
+checksum = "ffb0ee0a65bd2631845d4aab049dd3e32258426de79d82a827ccb6301b1e1f47"
 dependencies = [
  "heck",
  "navree-datetime",
@@ -2098,9 +2098,9 @@ dependencies = [
 
 [[package]]
 name = "navree-schema"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "139a1cf241fd93b8410fd943fd88786e5d84c32efb18313a4885ed421a814597"
+checksum = "1a7e639d2f058357f2af3e576310510eb8a03e9d234c576363affb7aab3a1200"
 dependencies = [
  "navree-config",
  "serde",
@@ -2112,9 +2112,9 @@ dependencies = [
 
 [[package]]
 name = "navree-telemetry"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2da3e7e1b75a389fde8140adeae4989e52462b271dae96f7824923f19049064d"
+checksum = "edfeadc37cdad93001e9830c96275ac2ce73a308be65f58e0966e74523ae63fb"
 dependencies = [
  "navree-datetime",
  "navree-kernel",
@@ -2127,9 +2127,9 @@ dependencies = [
 
 [[package]]
 name = "navree-template"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b532224690fcbba22041c7519c91c715ef149a26f1c0ec3cd0ad9ed45ba8a9f9"
+checksum = "2ad592cc4ad376d91a7293bf98076576011f41968b20c442ea9eeac5dfb566af"
 dependencies = [
  "serde",
  "stacker",
@@ -2137,9 +2137,9 @@ dependencies = [
 
 [[package]]
 name = "navree-ui"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9d992bbe4ba771beeb2ad6591ff2c3676e9f1a4b6ae0b74456493b9170eeb483"
+checksum = "343854e45b7214548f4c8cc342a4fe696d9c64a311e480c4820989794de2dc58"
 dependencies = [
  "base64 0.23.1",
  "brotli",
@@ -2172,9 +2172,9 @@ dependencies = [
 
 [[package]]
 name = "navree-ui-macros"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8d81e6b6b38ed48035a4188c3c9046cf75def0a8a7668c6fc20944bb1d690b03"
+checksum = "3245ca01cc0034329a198ceca8178cd2183df8ea4df04c614cff9a9f84cd158e"
 dependencies = [
  "heck",
  "proc-macro-crate",
@@ -2185,9 +2185,9 @@ dependencies = [
 
 [[package]]
 name = "navree-validation"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9a035edab08a47636308c838d72161fe4ba7782200818a789c65d9878649007c"
+checksum = "5678def142f3d96ef96a58a3b1b40fa9add399d25f10250657d39d237da2d1cf"
 dependencies = [
  "form_urlencoded",
  "http",
@@ -2211,9 +2211,9 @@ dependencies = [
 
 [[package]]
 name = "navree-validation-macros"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4326d084bf21e50d313859df90b94779c08736abdf4a511294ad748c19d06907"
+checksum = "10120ec210b6b4a11b883ff3738547c0b9649a74c5afd86c9eb0de2bd387c9e8"
 dependencies = [
  "heck",
  "proc-macro-crate",
@@ -2225,9 +2225,9 @@ dependencies = [
 
 [[package]]
 name = "navree-view"
-version = "1.8.0"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "438888b482a67856412c3ef4947ed80cc2174821e0a8dea7c905b0e84a0238f8"
+checksum = "d2350b78aa42540280703f7c75bd63afcb6a0487b39d20142d92759a8344d46e"
 dependencies = [
  "navree-config",
  "navree-datetime",
@@ -2438,9 +2438,9 @@ dependencies = [
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.17"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "pkg-config"
