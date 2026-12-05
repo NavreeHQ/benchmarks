@@ -22,7 +22,7 @@ unsafe_code = "forbid"
 # crypto, validation and the crates they build on), log, and navree-db's
 # PostgreSQL driver.
 mimalloc = "0.1"
-navree = { version = "=1.8.0", default-features = false, features = ["auth", "log", "orm", "postgres"] }
+navree = { version = "=1.8.1", default-features = false, features = ["auth", "log", "orm", "postgres"] }
 
 # Derive macros name their own crates, so a Navree app depends on them directly
 # (same versions and features as the Navree workspace).
